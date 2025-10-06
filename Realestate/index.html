@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DreamHomes - Real Estate Agency</title>
+  <style>
+   
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      line-height: 1.6;
+      color: #333;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      width: 100%;
+      display: block;
+    }
+
+  
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: #fff;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      z-index: 1000;
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+    }
+
+    .logo {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #0077ff;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .nav-links a {
+      font-weight: 500;
+      color: #333;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: #0077ff;
+    }
+
+  
+    .hero {
+      height: 100vh;
+      background: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: white;
+      position: relative;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.5);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 2rem;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      margin-bottom: 1.5rem;
+      font-size: 1.2rem;
+    }
+
+    .hero a {
+      display: inline-block;
+      background: #0077ff;
+      color: white;
+      padding: 0.8rem 1.8rem;
+      border-radius: 30px;
+      font-weight: 600;
+      transition: background 0.3s;
+    }
+
+    .hero a:hover {
+      background: #005fd1;
+    }
+
+    .properties {
+      padding: 5rem 2rem;
+      background: #f8f9fa;
+      text-align: center;
+    }
+
+    .properties h2 {
+      color: #0077ff;
+      margin-bottom: 2.5rem;
+      font-size: 2rem;
+    }
+
+    .property-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .property {
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .property:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+    }
+
+    .property-info {
+      padding: 1.2rem;
+      text-align: left;
+    }
+
+    .property h3 {
+      margin-bottom: 0.5rem;
+      font-size: 1.3rem;
+    }
+
+    .property p {
+      color: #666;
+      font-size: 0.95rem;
+    }
+
+    .property .price {
+      color: #0077ff;
+      font-weight: 600;
+      margin-top: 0.5rem;
+    }
+
+    
+    .contact {
+      padding: 5rem 2rem;
+      text-align: center;
+    }
+
+    .contact h2 {
+      color: #0077ff;
+      font-size: 2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-form {
+      max-width: 500px;
+      margin: auto;
+      background: white;
+      padding: 2rem;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .contact-form input {
+      width: 100%;
+      padding: 0.8rem;
+      margin-bottom: 1rem;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+
+    .contact-form button {
+      width: 100%;
+      padding: 0.8rem;
+      background: #0077ff;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .contact-form button:hover {
+      background: #005fd1;
+    }
+
+    .error {
+      color: red;
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    
+    footer {
+      background: #111;
+      color: #ddd;
+      padding: 3rem 2rem;
+      text-align: center;
+    }
+
+    footer h3 {
+      color: white;
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
+    }
+
+    footer .socials {
+      margin-top: 1rem;
+      display: flex;
+      justify-content: center;
+      gap: 1.2rem;
+    }
+
+    footer a {
+      color: #0077ff;
+      transition: color 0.3s;
+    }
+
+    footer a:hover {
+      color: #00bfff;
+    }
+
+    footer p {
+      color: #aaa;
+      margin-top: 1.5rem;
+      font-size: 0.9rem;
+    }
+
+    
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  
+  <nav>
+    <div class="nav-container">
+      <div class="logo">DreamHomes</div>
+      <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#properties">Properties</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <section id="home" class="hero">
+    <div class="hero-content">
+      <h1>Find Your Perfect Home</h1>
+      <p>Discover luxury apartments and dream houses with us.</p>
+      <a href="#properties">Explore Now</a>
+    </div>
+  </section>
+
+
+  <section id="properties" class="properties">
+    <h2>Featured Properties</h2>
+    <div class="property-grid">
+      <div class="property">
+        <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Apartment">
+        <div class="property-info">
+          <h3>Modern Apartment</h3>
+          <p>Downtown, NY</p>
+          <p class="price">Rs.250,000</p>
+        </div>
+      </div>
+
+      <div class="property">
+        <img src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8VmlsbGF8ZW58MHx8MHx8fDA%3D" alt="Villa">
+        <div class="property-info">
+          <h3>Luxury Villa</h3>
+          <p>Beverly Hills, CA</p>
+          <p class="price">Rs.750,000</p>
+        </div>
+      </div>
+
+      <div class="property">
+        <img src="https://images.unsplash.com/photo-1579690602005-647035ff79c3?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTZ8fENvdHRhZ2V8ZW58MHx8MHx8fDA%3D" alt="Cottage">
+        <div class="property-info">
+          <h3>Cozy Cottage</h3>
+          <p>Asheville, NC</p>
+          <p class="price">Rs.180,000</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <section id="contact" class="contact">
+    <h2>Get In Touch</h2>
+    <form class="contact-form" id="contactForm">
+      <input type="text" id="name" placeholder="Your Name" />
+      <input type="email" id="email" placeholder="Your Email" />
+      <input type="tel" id="phone" placeholder="Your Phone" />
+      <p class="error" id="errorMsg"></p>
+      <button type="submit">Submit</button>
+    </form>
+  </section>
+
+
+  <footer>
+    <h3>DreamHomes Agency</h3>
+    <p>123 Main St, New York, NY | +1 (555) 987-6543</p>
+    <div class="socials">
+      <a href="#">Facebook</a>
+      <a href="#">Instagram</a>
+      <a href="#">Twitter</a>
+    </div>
+    <p>© 2025 DreamHomes. All rights reserved.</p>
+  </footer>
+
+  
+  <script>
+    const form = document.getElementById("contactForm");
+    const errorMsg = document.getElementById("errorMsg");
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+
+      if (!name || !email || !phone) {
+        errorMsg.textContent = "All fields are required!";
+      } else if (!/^[^@]+@[^@]+\.[^@]+$/.test(email)) {
+        errorMsg.textContent = "Please enter a valid email!";
+      } else {
+        errorMsg.textContent = "";
+        alert("Form submitted successfully!");
+        form.reset();
+      }
+    });
+  </script>
+</body>
+</html>
+
